@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça o Avesso, navegador para Windows em português com bloqueio de anúncios, controle de cookies, cofre de senhas, ferramentas para mídia e atualização automática.">
+  <meta name="theme-color" content="#111521">
+  <title>Avesso · Navegador para Windows</title>
+  <link rel="canonical" href="https://devjuliusotto.github.io/avesso-downloads/">
+  <link rel="icon" href="assets/avesso-mark.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Avesso, início">
+        <span class="brand-mark"><img src="assets/avesso-mark.png" width="24" height="24" alt=""></span>
+        avesso
+      </a>
+      <nav class="site-nav" aria-label="Navegação do site">
+        <a href="#interface">Interface</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#perguntas">Perguntas</a>
+      </nav>
+      <a class="button button-header" href="#download">Baixar</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Navegador para Windows</p>
+          <h1 id="hero-title">Mais controle na hora de <em>navegar.</em></h1>
+          <p class="hero-description">O Avesso reúne bloqueio de anúncios, controle de cookies e ferramentas para senhas e mídia em uma interface em português.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" data-download href="https://github.com/devjuliusotto/avesso-downloads/releases/latest">Baixar para Windows</a>
+            <a class="text-link" href="#recursos">Explorar recursos</a>
+          </div>
+          <p class="download-meta">Windows x64 <span aria-hidden="true">·</span> Instalador .exe<span data-release-meta></span></p>
+        </div>
+
+        <figure class="hero-preview" aria-label="Capturas de tela da nova aba do Avesso">
+          <div class="preview-frame">
+            <img id="tab-preview" src="assets/avesso-dark.webp" width="1563" height="1015" fetchpriority="high" alt="Nova aba do Avesso no tema escuro, com busca central e atalhos para sites">
+          </div>
+          <figcaption class="preview-caption">
+            <span>Nova aba</span>
+            <div class="theme-switch" id="theme-switch" role="group" aria-label="Tema nas prévias" hidden>
+              <button type="button" data-preview-theme="dark" aria-pressed="true" aria-controls="tab-preview menu-preview">Escuro</button>
+              <button type="button" data-preview-theme="light" aria-pressed="false" aria-controls="tab-preview menu-preview">Claro</button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section interface" id="interface" aria-labelledby="interface-title">
+      <div class="container interface-grid">
+        <div class="interface-copy">
+          <p class="eyebrow">Interface</p>
+          <h2 id="interface-title">As ferramentas ficam onde você espera.</h2>
+          <p>Abra uma aba, digite o endereço ou busque na web. Seus favoritos ficam na barra e os três pontos dão acesso ao zoom, à biblioteca e aos painéis.</p>
+          <ul class="interface-list">
+            <li><strong>Atalhos editáveis.</strong> Abra seus sites preferidos direto da nova aba e escolha entre DuckDuckGo, Google e Bing para pesquisar.</li>
+            <li><strong>Aparência do seu jeito.</strong> Use o tema claro, escuro ou acompanhe as configurações do Windows.</li>
+            <li><strong>Responda a uma aba lenta.</strong> Passe o ponteiro sobre uma aba para consultar a estimativa de memória e CPU do processo. Abas no mesmo processo podem compartilhar os números.</li>
+          </ul>
+        </div>
+        <figure class="menu-preview">
+          <div class="menu-preview-stage">
+            <img id="menu-preview" src="assets/menu-dark.webp" width="455" height="783" loading="lazy" alt="Menu de três pontos do Avesso no tema escuro, com zoom, biblioteca, privacidade e configurações">
+          </div>
+          <figcaption>Menu de três pontos no Windows</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section features" id="recursos" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Recursos</p>
+          <h2 id="features-title">Por dentro do Avesso</h2>
+          <p>O que cada ferramenta faz e onde encontrá-la.</p>
+        </div>
+
+        <div class="feature-preview">
+          <div>
+            <h3>Painéis em ação</h3>
+            <p>Capturas do navegador numa página usada para demonstração.</p>
+            <div class="feature-switch" id="feature-switch" role="group" aria-label="Painel para visualizar" hidden>
+              <button type="button" data-feature="shield" aria-pressed="true" aria-controls="feature-preview">Escudo</button>
+              <button type="button" data-feature="cookies" aria-pressed="false" aria-controls="feature-preview">Cookies do site</button>
+              <button type="button" data-feature="developer" aria-pressed="false" aria-controls="feature-preview">Desenvolvedor</button>
+            </div>
+            <noscript>
+              <p><a href="assets/cookies-dark.webp">Cookies do site</a> · <a href="assets/developer-dark.webp">Desenvolvedor</a></p>
+            </noscript>
+          </div>
+          <figure id="feature-preview">
+            <img id="feature-image" src="assets/shield-dark.webp" width="1563" height="1015" loading="lazy" alt="Painel Escudo do Avesso, com a proteção do site e a contagem de avisos de cookies recusados">
+            <figcaption id="feature-caption">Escudo de privacidade com os controles do site e do navegador.</figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Privacidade por site</h3>
+            <dl>
+              <dt>Escudo de privacidade</dt>
+              <dd>Veja os contadores de requisições bloqueadas e avisos de cookies recusados. Pause o bloqueio no domínio atual ou desligue em todos os sites. O painel também prepara um relato editável de anúncio.</dd>
+
+              <dt>YouTube e SponsorBlock</dt>
+              <dd>O Escudo filtra anúncios identificados no player e em espaços da página e pode acionar o botão de pular. Ative o SponsorBlock nas configurações para pular patrocínios marcados pela comunidade e voltar ao trecho quando quiser.</dd>
+
+              <dt>Avisos e armazenamento de cookies</dt>
+              <dd>O Avesso tenta recusar cookies opcionais em avisos reconhecidos e envia o sinal Global Privacy Control. O ícone ao lado do endereço permite consultar e excluir cookies do site. Cookies essenciais ajudam a manter login e carrinho.</dd>
+            </dl>
+          </article>
+
+          <article class="feature-card">
+            <h3>Abas e organização</h3>
+            <dl>
+              <dt>Sessão e abas anônimas</dt>
+              <dd>As abas normais são restauradas ao reabrir o navegador e carregam ao serem selecionadas. Links e páginas podem ser abertos em aba anônima, que compartilha uma sessão temporária descartada ao fechar a última aba anônima. Arquivos baixados e favoritos salvos manualmente permanecem.</dd>
+
+              <dt>Favoritos e histórico</dt>
+              <dd>Salve páginas pela estrela, pesquise a biblioteca e importe favoritos do Chrome ou Edge pelo perfil ou arquivo Bookmarks. Exclua visitas individualmente ou limpe o histórico por período.</dd>
+
+              <dt>Downloads e navegação</dt>
+              <dd>Busque nos downloads e abra a pasta de um arquivo concluído. Ajuste o zoom pelo menu de três pontos e clique no percentual para voltar a 100%. O botão direito oferece ações para links, seleção de texto, copiar, recortar e colar em campos editáveis.</dd>
+            </dl>
+          </article>
+
+          <article class="feature-card">
+            <h3>Cofre e conta Microsoft</h3>
+            <dl>
+              <dt>Senhas e preenchimento</dt>
+              <dd>O Avesso oferece salvar ou atualizar credenciais em logins reconhecidos. Selecione uma conta para preencher no endereço de origem, ou preencha formulários com o perfil. Os dados ficam em um cofre local protegido pelo Windows. Gerencie entradas e ofertas de salvamento no painel de senhas.</dd>
+
+              <dt>Conta Microsoft e sincronização</dt>
+              <dd>Em uma compilação com a integração configurada, o Avesso identifica contas do Windows ou Office e continua o login com a Microsoft. A sincronização usa uma frase para criptografar favoritos, atalhos, senhas e dados de preenchimento na pasta do Avesso no OneDrive. Login da conta no Avesso e sincronização exigem uma compilação configurada. O instalador público já inclui o Excel na Web e o painel 2FA.</dd>
+
+              <dt>Microsoft 365 e autenticador</dt>
+              <dd>Abra o Excel na Web em uma janela própria, com login integrado pelo WebView2 quando disponível. O painel 2FA gera códigos TOTP no dispositivo a partir de uma chave, link de configuração ou imagem de QR. As chaves ficam no cofre local.</dd>
+            </dl>
+          </article>
+
+          <article class="feature-card">
+            <h3>Mídia, extensões e desenvolvimento</h3>
+            <dl>
+              <dt>Salvar e converter mídia</dt>
+              <dd>Use o botão direito para copiar imagens e salvar arquivos de mídia compatíveis. Escolha PNG, JPEG ou WebP para imagens ou MP4 e WebM para vídeos diretos. A opção original preserva os bytes disponíveis. A conversão de imagem animada usa o primeiro quadro.</dd>
+
+              <dt>Extensões do Chromium</dt>
+              <dd>Carregue uma extensão pela pasta que contém o arquivo <code>manifest.json</code>. Gerencie as extensões pelo painel. A compatibilidade depende das APIs fornecidas pelo Electron.</dd>
+
+              <dt>DevTools e arquivos diretos</dt>
+              <dd>Abra as DevTools da aba com <kbd>F12</kbd> ou clique em <strong>Inspecionar elemento</strong>. Use <strong>Sources → Snippets</strong> para guardar scripts e <strong>Menu → Desenvolvedor</strong> para localizar arquivos diretos de vídeo ou áudio na página principal.</dd>
+            </dl>
+          </article>
+        </div>
+
+        <details class="shortcut-guide">
+          <summary>Atalhos de teclado do Avesso</summary>
+          <dl class="shortcut-list">
+            <div><dt>Barra de endereços</dt><dd><kbd>Ctrl+L</kbd></dd></div>
+            <div><dt>Abrir ou fechar aba</dt><dd><kbd>Ctrl+T</kbd> / <kbd>Ctrl+W</kbd></dd></div>
+            <div><dt>Nova aba anônima</dt><dd><kbd>Ctrl+Shift+N</kbd></dd></div>
+            <div><dt>Reabrir aba fechada</dt><dd><kbd>Ctrl+Shift+T</kbd></dd></div>
+            <div><dt>Trocar de aba</dt><dd><kbd>Ctrl+Tab</kbd> / <kbd>Ctrl+Shift+Tab</kbd></dd></div>
+            <div><dt>Selecionar aba por posição ou ir à última</dt><dd><kbd>Ctrl+1</kbd> a <kbd>Ctrl+8</kbd> / <kbd>Ctrl+9</kbd></dd></div>
+            <div><dt>Voltar ou avançar</dt><dd><kbd>Alt+←</kbd> / <kbd>Alt+→</kbd></dd></div>
+            <div><dt>Recarregar página</dt><dd><kbd>Ctrl+R</kbd> ou <kbd>F5</kbd></dd></div>
+            <div><dt>Adicionar ou remover favorito</dt><dd><kbd>Ctrl+D</kbd></dd></div>
+            <div><dt>Histórico ou downloads</dt><dd><kbd>Ctrl+H</kbd> / <kbd>Ctrl+J</kbd></dd></div>
+            <div><dt>Ferramentas de desenvolvimento</dt><dd><kbd>F12</kbd> ou <kbd>Ctrl+Shift+I</kbd></dd></div>
+            <div><dt>Fechar menu ou painel</dt><dd><kbd>Esc</kbd></dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <section class="section faq" id="perguntas" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="section-heading">
+          <p class="eyebrow">Perguntas frequentes</p>
+          <h2 id="faq-title">Antes de instalar</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>O Avesso funciona em quais computadores?</summary>
+            <p>Esta edição é para Windows x64. O instalador <code>.exe</code> está no canal público de versões e pode ser conferido com o SHA-256 publicado junto ao arquivo. O instalador atual é distribuído sem assinatura de código. A integração do Excel na Web usa o Microsoft Edge WebView2 Runtime do Windows.</p>
+          </details>
+          <details>
+            <summary>Como funcionam as atualizações?</summary>
+            <p>O Avesso procura novas versões ao abrir e durante o uso. Ele baixa atualizações em segundo plano e instala ao fechar o navegador normalmente. Uma janela do Microsoft 365 aberta pode adiar a instalação. A versão e o estado aparecem em Configurações.</p>
+          </details>
+          <details>
+            <summary>O Escudo bloqueia todos os anúncios e avisos?</summary>
+            <p>O bloqueio depende das listas e regras disponíveis. Anúncios incorporados ao conteúdo e avisos de cookies sem opção de recusa reconhecida ainda podem aparecer. Recarregue a página depois de mudar a proteção do site.</p>
+          </details>
+          <details>
+            <summary>Posso instalar qualquer extensão ou salvar qualquer vídeo?</summary>
+            <p>O Avesso carrega pastas de extensões compatíveis. Pacotes de loja <code>.crx</code> e <code>.xpi</code> precisam ser preparados como pastas, e recursos exclusivos do Firefox podem exigir adaptação. A mídia disponível para salvar depende de arquivos diretos expostos pela página. Transmissões e conteúdo protegido ficam fora dessa função.</p>
+          </details>
+          <details>
+            <summary>O painel 2FA sincroniza com o Microsoft Authenticator?</summary>
+            <p>As aprovações e os cadastros do Microsoft Authenticator continuam no fluxo da Microsoft. O Avesso cadastra contas que fornecem configuração TOTP compatível e calcula os códigos localmente. Cada serviço deve permitir cadastrar o autenticador.</p>
+          </details>
+          <details>
+            <summary>Onde ficam favoritos, senhas e outros dados?</summary>
+            <p>O perfil de navegação fica no computador, com as credenciais protegidas pelo Windows. Quando configurada na compilação, a sincronização usa a conta Microsoft, o OneDrive e uma frase criada no Avesso. Favoritos, atalhos, senhas e dados de preenchimento ficam criptografados antes do envio. Em contas corporativas, a organização pode exigir consentimento.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="download section" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <div class="download-inner">
+          <div>
+            <p class="eyebrow">Windows x64</p>
+            <h2 id="download-title">Baixe o Avesso.</h2>
+            <p>Abra o instalador no Windows. O Avesso passa a buscar as próximas versões automaticamente.</p>
+          </div>
+          <div class="download-action">
+            <a class="button button-primary" data-download href="https://github.com/devjuliusotto/avesso-downloads/releases/latest">Baixar para Windows</a>
+            <p class="download-meta">Instalador .exe<span data-release-meta></span></p>
+            <div class="release-links">
+              <a href="https://github.com/devjuliusotto/avesso-downloads/releases/latest">Notas da versão</a>
+              <a href="https://github.com/devjuliusotto/avesso-downloads/releases/latest" data-checksum hidden>SHA-256</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#inicio" aria-label="Avesso, início">
+        <span class="brand-mark"><img src="assets/avesso-mark.png" width="22" height="22" loading="lazy" alt=""></span>
+        avesso
+      </a>
+      <p>Navegador para Windows com motor Chromium.</p>
+      <a href="#inicio">Voltar ao topo</a>
+    </div>
+    <div class="container footer-credits">
+      <p>O instalador inclui o FFmpeg 9.0.2 Essentials como executável separado, sob GPL-3.0-ou-posterior. <a href="https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.0.2-essentials_build.7z">Compilação para Windows</a> · <a href="https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz">Código-fonte</a></p>
+    </div>
+  </footer>
+</body>
+</html>
