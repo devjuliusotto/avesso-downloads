@@ -1,0 +1,65 @@
+name: Publicar atualização
+
+on:
+  push:
+    branches: ['transfer/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: avesso-publicacao
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Verificar e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_REF: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          IFS= read -r version < payload/version
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          installer="Avesso-Setup-$version-x64.exe"
+          [[ "$TRANSFER_REF" == "transfer/$tag-"* ]]
+          mkdir verified
+          cat payload/installer.part* > "verified/$installer"
+          cp "payload/$installer.blockmap" "payload/$installer.sha256" payload/latest.yml verified/
+          (cd verified && sha256sum --check "$installer.sha256")
+          expected=$(awk '$1 == "sha512:" { print $2 }' verified/latest.yml)
+          actual=$(openssl dgst -sha512 -binary "verified/$installer" | openssl base64 -A)
+          test "$(awk '$1 == "version:" { print $2 }' verified/latest.yml)" = "$version"
+          test "$(awk '$1 == "path:" { print $2 }' verified/latest.yml)" = "$installer"
+          test "$actual" = "$expected"
+
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
+            ".[] | select(.tag_name == \"$tag\") | .draft")
+          if [[ "$release" != 'false' ]]; then
+            if [[ "$release" != 'true' ]]; then
+              gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target main --draft \
+                --title "Avesso $version" --notes 'Instalador do Avesso para Windows x64.'
+            fi
+            gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber \
+              "verified/$installer" "verified/$installer.blockmap" "verified/$installer.sha256" verified/latest.yml
+            latest="$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | select(.draft == false and .prerelease == false) | .tag_name | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))][]' | sort -V | tail -n 1)"
+            newest="$(printf '%s\n' "$latest" "$tag" | sort -V | tail -n 1)"
+            if [[ "$newest" == "$tag" ]]; then is_latest=true; else is_latest=false; fi
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest="$is_latest"
+          fi
+
+      - name: Limpar transferência temporária
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_REF: ${{ github.ref_name }}
+        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$TRANSFER_REF"
+
