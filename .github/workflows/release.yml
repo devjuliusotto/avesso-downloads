@@ -36,10 +36,10 @@ jobs:
           cat payload/installer.part* > "verified/$installer"
           cp "payload/$installer.blockmap" "payload/$installer.sha256" payload/latest.yml verified/
           (cd verified && sha256sum --check "$installer.sha256")
-          expected=$(awk '$1 == "sha512:" { print $2 }' verified/latest.yml)
+          expected=$(awk '/^sha512: / { print $2; exit }' verified/latest.yml)
           actual=$(openssl dgst -sha512 -binary "verified/$installer" | openssl base64 -A)
-          test "$(awk '$1 == "version:" { print $2 }' verified/latest.yml)" = "$version"
-          test "$(awk '$1 == "path:" { print $2 }' verified/latest.yml)" = "$installer"
+          test "$(awk '/^version: / { print $2; exit }' verified/latest.yml)" = "$version"
+          test "$(awk '/^path: / { print $2; exit }' verified/latest.yml)" = "$installer"
           test "$actual" = "$expected"
 
           release=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
